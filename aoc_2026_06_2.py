@@ -1,6 +1,6 @@
 from collections import defaultdict
 
-with open("inputs/input_06_demo.txt") as f:
+with open("inputs/input_06.txt") as f:
     input = f.read().strip('\n').split('\n')
 
 connections = defaultdict(list)
@@ -24,8 +24,6 @@ placed_nodes = {start_node, }
 field[coord_y][coord_x] = start_node
 coord_x = 1
 new_node = list(set(outer_sides) & set(connections[start_node]))[0]
-
-#pprint(field)
 
 while True:
     field[coord_y][coord_x] = new_node
@@ -57,6 +55,6 @@ for i in range(1,len(field)-1):
 
 for i,row in field.items():
     for j,cell in row.items():
-        if cell in ['1', '2', '3', '7']: # demo
+        if cell in ['1', '2', '3', '2026']: 
             print(f"value {cell} in x{j} y{i}")        
-            print("use a preferred geometrical drawing tool to reproject 2026")
+print("use a preferred geometrical drawing tool to reproject 2026")
